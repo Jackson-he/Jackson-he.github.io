@@ -16,6 +16,7 @@ import CartierPage from '@/pages/CartierPage.vue'
 import WeddingPage from '@/pages/WeddingPage.vue'
 import InvitationPage from '@/pages/Wedding-Invitation-1.vue'
 import FujiPrintStudioPage from '@/pages/FujiPrintStudioPage.vue'
+import VesperBroomflightPage from '@/pages/VesperBroomflightPage.vue'
 
 
 const SITE_NAME = '项目展示'
@@ -134,6 +135,16 @@ const routes = [
       title: '小悄印 2 Pro 拼图打印工作台',
       description: '面向富士小悄印 2 Pro 的 6 寸照片上传、拼图排版、预览和保存工具。',
       sharePath: '/projects/fuji-print-studio/',
+    },
+  },
+  {
+    path: '/projects/vesper-broomflight',
+    name: 'vesper-broomflight',
+    component: VesperBroomflightPage,
+    meta: {
+      title: '暮星堡 · Vesper Keep',
+      description: '原创浏览器 3D 扫帚飞行游戏，在暮星湖与城堡之间完成十二道光环试炼。',
+      sharePath: '/projects/vesper-broomflight/',
     },
   },
   {

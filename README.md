@@ -41,11 +41,15 @@ Jackson-he.github.io/
 │   │   ├── mode-list.html        # 英语模式分享入口页
 │   │   └── pattern-detail.html   # 英语详情分享入口页
 │   ├── game/index.html           # history 模式入口页
-│   └── tools/index.html          # history 模式入口页
+│   ├── tools/index.html          # history 模式入口页
+│   └── vesper-broomflight/
+│       ├── index.html            # 游戏页面 history 模式入口页
+│       ├── game.html             # 自包含 3D 游戏静态页面
+│       └── source/               # 游戏源码与构建脚本
 ├── public/
 │   ├── 404.html                  # GitHub Pages history 回退页
 │   ├── social-share-cover.png    # 分享卡片封面图
-│   └── social-share-cover.svg    # 分享卡片矢量源图
+│   ├── social-share-cover.svg    # 分享卡片矢量源图
 ├── scripts/
 │   └── generate-share-cover.mjs  # 生成分享封面图
 └── dist/                         # 本地构建产物（已忽略）
@@ -90,6 +94,8 @@ npm run build
 - `/projects/data-viz/mode/:modeId/pattern/:patternIndex`：英语模式详情
 - `/projects/creative`：赛事预测查询
 - `/projects/tools`：工具应用
+- `/projects/vesper-broomflight`：暮星堡 3D 扫帚飞行游戏
+- `/projects/vesper-broomflight/game.html`：自包含 3D 游戏静态页面
 
 GitHub Pages 下为保证 history 模式可刷新和可直达，仓库额外提供了 `public/404.html` 回退页。
 其中固定项目页通过多入口 HTML 直接挂载应用；英语模式详情保留了 `mode-list.html` 和 `pattern-detail.html` 作为分享入口页。
@@ -100,3 +106,10 @@ GitHub Pages 下为保证 history 模式可刷新和可直达，仓库额外提�
 - 路由入口：`/projects/stock-transition`
 - GitHub Pages 部署时页面为静态前端，需要单独部署 `stock-transition` 后端 API
 - 页面支持配置 `API Base URL`，并会把该地址保存在浏览器本地存储
+
+## Vesper Keep
+
+- 站点入口：`/projects/vesper-broomflight`，通过 iframe 嵌入静态游戏
+- 静态游戏：`/projects/vesper-broomflight/game.html`
+- 源码与构建脚本保存在 `projects/vesper-broomflight/source/`
+- 在 `source/` 目录执行 `npm ci && npm run build` 可直接覆盖 `projects/vesper-broomflight/game.html`

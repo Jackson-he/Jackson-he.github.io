@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101324">
+<title>暮星堡 · 扫帚飞行 | Vesper Keep</title>
+<link rel="icon" href="data:,">
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+<defs>
+ <linearGradient id="metal" x1=".3" x2=".72" y2=".99"><stop stop-color="#fff2b7"/><stop offset=".53" stop-color="#ebc481"/><stop offset="1" stop-color="#b2824d"/></linearGradient>
+ <symbol id="crest" viewBox="0 0 80 86">
+   <g fill="none" stroke="url(#metal)" stroke-width="1.3">
+    <path d="M40 4 70 42 40 81 10 42Z"/><path d="M40 11 64 42 40 73 16 42Z" opacity=".68"/>
+    <path d="M10 35C-3 60 37 80 60 56M70 35C83 60 43 80 20 56"/>
+    <path d="m5 44-3 6 5 1M75 44l3 6-5 1M22 19l-1 6 5-2m32-4 1 6-5-2"/>
+   </g>
+   <path fill="url(#metal)" fill-rule="evenodd" d="M40 0l2 6-2 7-2-7zm0 16 7 22h-2v19l-5 7-5-7V38h-2zm-1 23v8h2v-8zM28 29l5 14h-2v12l-5-6v-6h-2zm24 0-5 14h2v12l5-6v-6h2zM9 23l1.6 5L14 29l-3.4 1L9 35l-1.5-5L4 29l3.5-1zm62 0 1.6 5 3.4 1-3.4 1-1.6 5-1.5-5-3.5-1 3.5-1zM40 74l3 5-3 7-3-7Z"/>
+ </symbol>
+ <symbol id="compassStar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0l2 9 8 3-8 2-2 10-2-10-8-2 8-3Z"/></symbol>
+ <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M18.5 5q7 7 0 14"/></symbol>
+ <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M9 20v-5H4m16 0h-5v5"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.1"/></symbol>
+ <symbol id="wind" viewBox="0 0 24 24"><path d="M1 9h12c4 0 4-6 0-6q-2 0-2.6 2M3 12h16c4 0 4-6 0-6M6 15h8c4 0 4 6 0 6q-2 0-2.6-2"/></symbol>
+ <symbol id="height" viewBox="0 0 24 24"><path d="M1 19 10 5l5 8 2-4 6 10H1zm5-8 3 2 2-2 3 2"/></symbol>
+ <symbol id="plume" viewBox="0 0 24 24"><path d="M2 22 17 7M6 18c-3-9 6-15 16-16l-2 6-5 2 4 1-3 4-6 1 2 2Z"/></symbol>
+ <symbol id="trialIcon" viewBox="0 0 36 32">
+  <circle cx="18" cy="16" r="11"/><path d="M14 24a9 9 0 0 1-3-13m11-3a9 9 0 0 1 3 13M2 19c-2-7 35-9 32-5-1 3-13 6-22 6M18 1l2 4-2 3-2-3z"/>
+  <path fill="currentColor" stroke="none" d="M18 9l1.5 5 4.5 2-4.5 1.5L18 23l-1.5-5.5L12 16l4.5-2z"/>
+ </symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+ <symbol id="view" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12 12 27 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs>
+</svg>
+<canvas id="world" aria-label="暮星堡飞行世界"></canvas>
+<div id="hud">
+  <header id="brand"><svg><use href="#crest"/></svg><div><h1>暮星堡</h1><span>VESPER KEEP</span></div></header>
+  <div id="compass" aria-hidden="true"><canvas width="760" height="100" id="heading"></canvas></div>
+  <nav>
+    <button id="viewBtn" title="切换视角 (V)" class="circle mobile" aria-label="切换视角"><svg><use href="#view"/></svg></button>
+    <button id="mute" title="声音 (M)" class="circle" aria-label="开启声音"><svg><use href="#sound-off"/></svg></button>
+    <button id="full" title="全屏 (F)" class="circle" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+    <button id="pause" title="暂停与操作说明 (Esc)" class="circle" aria-label="暂停与操作说明"><svg><use href="#pauseIcon"/></svg></button>
+  </nav>
+  <aside id="stats">
+    <div id="gauge">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" stroke-width=".6" stroke-opacity=".48"/>
+        <path d="M23 101a55 55 0 1 1 74 0" stroke-opacity=".85" stroke-width="1"/>
+        <path d="M30 95a46 46 0 1 1 60 0" stroke-opacity=".45" stroke-dasharray=".9 4.7" stroke-width="5"/>
+        <path id="arc" d="M23 101a55 55 0 1 1 74 0" pathLength="100" stroke="#ffe3a4" stroke-width="3" stroke-dasharray="0 100"/>
+        <path d="M23 101 19 101 22 105 26 105ZM97 101 101 101 98 105 94 105Z" fill="currentColor" stroke="none"/>
+        <path d="M31 105 53 110 60 105 67 110 89 105 60 114Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <svg class="wind"><use href="#wind"/></svg><strong id="speed">0</strong><small>KM/H</small>
+    </div>
+    <div id="meters">
+      <div><svg><use href="#height"/></svg><span id="alt">72</span><small>m</small></div>
+      <div><svg><use href="#plume"/></svg><div id="capacity"><i id="power"></i></div></div>
+    </div>
+  </aside>
+  <div id="keys">
+    <span><kbd>W</kbd><kbd>S</kbd>前后</span><span><kbd>A</kbd><kbd>D</kbd>转向</span>
+    <span><kbd>空格</kbd>上升</span><span><kbd>Q</kbd>下降</span><span><kbd>Shift</kbd>加速</span><span><kbd>V</kbd>视角</span>
+  </div>
+  <button id="trial" class="ornate"><svg><use href="#trialIcon"/></svg><span>光环试炼</span><b>›</b></button>
+  <div id="progress" hidden><div><svg><use href="#trialIcon"/></svg><span id="rings"></span></div><time></time></div>
+  <div class="mobile" id="stick"><div></div></div>
+  <div class="mobile" id="touch">
+    <button data-key="ShiftLeft" class="circle" aria-label="加速"><svg><use href="#plume"/></svg></button>
+    <button data-key="Space" class="circle" aria-label="上升"><svg><use href="#up"/></svg></button>
+    <button data-key="KeyQ" class="circle" aria-label="下降"><svg style="transform:rotate(180deg)"><use href="#up"/></svg></button>
+  </div>
+</div>
+<div id="guide" hidden><svg viewBox="0 0 30 20"><path d="M2 18 15 2l13 16-13-5Z"/></svg><span></span></div>
+<div id="toast" role="status"></div>
+<dialog id="menu">
+ <div class="emblem"><svg><use href="#crest"/></svg></div>
+ <h2 id="menuTitle">飞行暂停</h2>
+ <p id="result" hidden></p>
+ <div id="manual">
+  <div><span>前进 / 后退</span><b>W / S</b></div><div><span>左右转向</span><b>A / D</b></div>
+  <div><span>上升 / 下降</span><b>空格 / Q</b></div><div><span>疾飞</span><b>Shift</b></div>
+  <div><span>切换视角</span><b>V</b></div><div><span>隐藏界面</span><b>H</b></div>
+  <div><span>返回起点</span><b>R</b></div><div><span>暂停 / 继续</span><b>Esc</b></div>
+ </div>
+ <p id="advice">按住鼠标拖动可转向或俯瞰，松开前进键可悬停。</p>
+ <button id="resume" class="ornate">继续飞行</button>
+ <div class="menu-row"><button id="reset">返回起点</button><button id="switch">光环试炼</button></div>
+</dialog>
+<div id="load"><svg><use href="#crest"/></svg><strong>暮星堡</strong><small>正在飞往暮星堡…</small></div>
+<script>/* CODE */</script>
+</body>
+</html>

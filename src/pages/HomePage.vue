@@ -82,6 +82,14 @@ const projects = [
     gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
     size: 'normal',
   },
+  {
+    icon: '🧹',
+    title: '暮星堡 · Vesper Keep',
+    description: '原创浏览器 3D 扫帚飞行游戏，贴湖穿桥、绕塔飞行，挑战十二道光环试炼。',
+    to: '/projects/vesper-broomflight',
+    gradient: 'linear-gradient(135deg, #2b1b54 0%, #8e5bb7 100%)',
+    size: 'wide',
+  },
 ]
 </script>
 

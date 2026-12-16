@@ -34,6 +34,8 @@ export default defineConfig({
         italyTripMapRedirect: resolve(rootDir, 'projects/italy-trip-map/index.html'),
         italyTravelCompanionRedirect: resolve(rootDir, 'projects/italy-travel-companion/index.html'),
         fujiPrintStudioRedirect: resolve(rootDir, 'projects/fuji-print-studio/index.html'),
+        vesperBroomflightRedirect: resolve(rootDir, 'projects/vesper-broomflight/index.html'),
+        vesperBroomflightGame: resolve(rootDir, 'projects/vesper-broomflight/game.html'),
       },
     }
   },
