@@ -2,5 +2,5 @@
   "name": "vesper-broomflight", "private": true, "type": "module", "version": "1.0.0",
   "scripts": { "build": "node build.mjs", "start":"python3 -m http.server 4179 --bind 127.0.0.1" },
   "dependencies": {"three":"0.170.0"},
-  "devDependencies":{"esbuild":"0.24.2"}
+  "devDependencies":{"esbuild":"0.28.1"}
 }
